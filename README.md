@@ -2,7 +2,7 @@
 This is a Mac Widget completely coded by Claude Opus 5.5. The pictures were generated with ChatGPT. I have zero contributions to the actual code other than the high-level design choices. Since this is for my personal use, I don't want to pay $99 for the Apple Developer Program. That means installing it can be a bit tricky. 
 
 Option1: 
-Download the .dmg file and try to install it. You would get the error message "Apple could not verify Vaanilai..." Then do "System Settings → Privacy & Security → Open Anyway".  Of course this means you carry the risk of running an application that you just downloaded from the internet. 
+Go to the latest release on the right side of the page, you will find the .dmg in the assets section. Download the .dmg file and try to install it. You would get the error message "Apple could not verify Vaanilai..." Then do "System Settings → Privacy & Security → Open Anyway".  Of course this means you carry the risk of running an application that you just downloaded from the internet. 
 
 Option2:
 If you have Claude Code or other AI tools, you can download this and ask it to inspect this code for safety, and build the app yourself. See "Build from source" below written by Claude.
