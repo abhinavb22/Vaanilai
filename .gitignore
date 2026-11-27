@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Xcode per-user and build files
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Private development notes
+HANDOVER.md
+
+# Release output
+*.dmg
+dist/
