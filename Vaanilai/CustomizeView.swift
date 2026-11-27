@@ -187,12 +187,15 @@ struct CustomizeView: View {
             Text("Pictures").font(.title2.bold())
             Text("Click Choose… or drag a picture onto a box. Square pictures fit best.")
                 .foregroundStyle(.secondary)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 16, alignment: .top)], spacing: 18) {
-                ForEach(PictureSlot.all) { slot in
-                    PictureTile(slot: slot, version: pictureVersion,
-                                choose: { choosePicture(for: slot) },
-                                drop: { url in importPicture(from: url, for: slot) },
-                                reset: { resetPicture(slot) })
+            ForEach(PictureSlot.Group.allCases, id: \.self) { group in
+                Text(group.rawValue).font(.headline).padding(.top, 8)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 16, alignment: .top)], spacing: 18) {
+                    ForEach(PictureSlot.all.filter { $0.group == group }) { slot in
+                        PictureTile(slot: slot, version: pictureVersion,
+                                    choose: { choosePicture(for: slot) },
+                                    drop: { url in importPicture(from: url, for: slot) },
+                                    reset: { resetPicture(slot) })
+                    }
                 }
             }
         }
@@ -202,7 +205,7 @@ struct CustomizeView: View {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image]
         panel.allowsMultipleSelection = false
-        panel.message = "Choose a picture for “\(slot.title)”"
+        panel.message = "Choose a picture for “\(slot.title) (\(slot.group.rawValue.lowercased()))”"
         if panel.runModal() == .OK, let url = panel.url {
             importPicture(from: url, for: slot)
         }

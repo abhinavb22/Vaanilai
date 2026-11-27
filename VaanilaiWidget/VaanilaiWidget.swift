@@ -63,16 +63,15 @@ enum WeatherCondition: String {
         }
     }
 
-    /// The picture to show. At night, conditions without their own night
-    /// picture fall back to the standard night picture ("cloudy-night").
+    /// The picture slot to show; every condition has its own day and night picture.
     func imageName(isDay: Bool) -> String {
         switch self {
         case .clearNight:                return "clear-night"
-        case .thunderstorm, .unknown:    return rawValue          // same day and night
-        case .rain:                      return isDay ? "rain" : "rain-night"
-        case .partlyCloudyNight:         return "cloudy-night"
+        case .unknown:                   return rawValue
+        case .partlyCloudyNight:         return rawValue
+        case .cloudy:                    return isDay ? "cloudy" : "cloudy-night"
         case .windy:                     return isDay ? "windy-day" : "windy-night"
-        default:                         return isDay ? rawValue : "cloudy-night"
+        default:                         return isDay ? rawValue : rawValue + "-night"
         }
     }
 

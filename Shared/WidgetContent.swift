@@ -495,26 +495,37 @@ nonisolated enum LabelKey: String, CaseIterable, Codable, Identifiable {
 // MARK: - The pictures you can replace
 
 nonisolated struct PictureSlot: Identifiable {
+    enum Group: String, CaseIterable { case day = "Day", night = "Night", other = "Other" }
+
     /// Also the name of the built-in picture in the widget's Assets.xcassets.
     let id: String
     let title: String
+    let group: Group
 
     static let all: [PictureSlot] = [
-        .init(id: "clear",         title: "Clear (day)"),
-        .init(id: "clear-night",   title: "Clear (night)"),
-        .init(id: "partly-cloudy", title: "Partly cloudy (day)"),
-        .init(id: "cloudy",        title: "Cloudy (day)"),
-        .init(id: "cloudy-night",  title: "Standard night (cloudy, partly cloudy, fog, drizzle, snow at night)"),
-        .init(id: "fog",           title: "Fog (day)"),
-        .init(id: "drizzle",       title: "Drizzle (day)"),
-        .init(id: "rain",          title: "Rain (day)"),
-        .init(id: "rain-night",    title: "Rain (night)"),
-        .init(id: "snow",          title: "Snow (day)"),
-        .init(id: "thunderstorm",  title: "Thunderstorm (day and night)"),
-        .init(id: "windy-day",     title: "Windy (day)"),
-        .init(id: "windy-night",   title: "Windy (night)"),
-        .init(id: "unknown",       title: "No connection"),
+        .init(id: "clear",              title: "Clear",          group: .day),
+        .init(id: "partly-cloudy",      title: "Partly cloudy",  group: .day),
+        .init(id: "cloudy",             title: "Cloudy",         group: .day),
+        .init(id: "fog",                title: "Fog",            group: .day),
+        .init(id: "drizzle",            title: "Drizzle",        group: .day),
+        .init(id: "rain",               title: "Rain",           group: .day),
+        .init(id: "snow",               title: "Snow",           group: .day),
+        .init(id: "thunderstorm",       title: "Thunderstorm",   group: .day),
+        .init(id: "windy-day",          title: "Windy",          group: .day),
+
+        .init(id: "clear-night",        title: "Clear",          group: .night),
+        .init(id: "partly-cloudy-night", title: "Partly cloudy", group: .night),
+        .init(id: "cloudy-night",       title: "Cloudy",         group: .night),
+        .init(id: "fog-night",          title: "Fog",            group: .night),
+        .init(id: "drizzle-night",      title: "Drizzle",        group: .night),
+        .init(id: "rain-night",         title: "Rain",           group: .night),
+        .init(id: "snow-night",         title: "Snow",           group: .night),
+        .init(id: "thunderstorm-night", title: "Thunderstorm",   group: .night),
+        .init(id: "windy-night",        title: "Windy",          group: .night),
+
+        .init(id: "unknown",            title: "No connection",  group: .other),
     ]
+
 }
 
 // MARK: - Saved settings
