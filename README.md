@@ -1,6 +1,17 @@
 # Vaanilai (வானிலை)
+This is a Mac Widget completely coded by Claude Opus 5.5. The pictures were generated with ChatGPT. I have zero contributions to the actual code other than the high-level design choices. Since this is for my personal use, I don't want to pay $99 for the Apple Developer Program. That means installing it can be a bit tricky. 
 
-A macOS desktop weather widget that uses your own pictures and shows the weather in your own words: in English, India's 22 scheduled languages, Spanish, French, German, Russian, Italian or Greek.
+Option1: 
+Download the .dmg file and try to install it. You would get the error message "Apple could not verify Vaanilai..." Then do "System Settings → Privacy & Security → Open Anyway".  Of course this means you carry the risk of running an application that you just downloaded from the internet. 
+
+Option2:
+If you have Claude Code or other AI tools, you can download this and ask it to inspect this code for safety, and build the app yourself. See "Build from source" below written by Claude.
+
+Of course if you are a programmer you know what to do better than me.
+
+The following are instructions written by Opus 5.5:
+
+A macOS desktop weather widget that uses your own pictures and shows the weather in your own words, in any of 87 languages. These include all 22 of India's scheduled languages, major African, Middle Eastern and Asian languages, and rare and Indigenous languages such as Tamazight, Tibetan, Cherokee, Inuktitut, Hawaiian and Māori.
 
 *Vaanilai* is Tamil for "weather".
 
@@ -10,7 +21,7 @@ A macOS desktop weather widget that uses your own pictures and shows the weather
   - It has day and night pictures, a "windy" picture when the wind picks up, a frosted-glass frame, and it stays in colour when the desktop isn't in focus.
 - **Customize tab** in the app:
   - **Location:** search for any city.
-  - **Language:** 29 languages.
+  - **Language:** 87 languages, grouped by region.
   - **Words:** change any word.
   - **Pictures:** drag in your own picture for any condition.
 - **Data tab** in the app:
@@ -22,9 +33,16 @@ A macOS desktop weather widget that uses your own pictures and shows the weather
 
 ### Languages
 
-English · Assamese · Bengali · Bodo · Dogri · Gujarati · Hindi · Kannada · Kashmiri · Konkani · Maithili · Malayalam · Manipuri · Marathi · Nepali · Odia · Punjabi · Sanskrit · Santali · Sindhi · Tamil · Telugu · Urdu · Spanish · French · German · Russian · Italian · Greek
+- **Indian Subcontinent:** Assamese · Bengali · Bodo · Dogri · Gujarati · Hindi · Kannada · Kashmiri · Konkani · Maithili · Malayalam · Manipuri · Marathi · Nepali · Odia · Punjabi · Sanskrit · Santali · Sindhi · Tamil · Telugu · Urdu (India's 22 scheduled languages) · Sinhala · Dhivehi
+- **Africa:** Swahili · Amharic · Tigrinya · Oromo · Somali · Yoruba · Hausa · Igbo · Akan (Twi) · Wolof · Kinyarwanda · Zulu · Xhosa · Shona · Afrikaans · Malagasy · Tamazight
+- **Middle East & Central Asia:** Arabic · Persian · Hebrew · Turkish · Kurdish (Sorani) · Pashto · Armenian · Georgian · Azerbaijani · Kazakh · Uzbek
+- **East & Southeast Asia:** Chinese (Simplified and Traditional) · Japanese · Korean · Mongolian · Tibetan · Vietnamese · Thai · Lao · Khmer · Burmese · Indonesian · Malay · Filipino
+- **Europe:** English · Spanish · Portuguese · French · German · Italian · Russian · Greek · Welsh · Irish · Basque · Icelandic · Yiddish · Latin · Esperanto
+- **Americas & Pacific (Indigenous):** Quechua · Navajo · Cherokee · Inuktitut · Hawaiian · Māori
 
-The starting words for Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Santali and Sindhi still need checking by native speakers. Corrections are very welcome: open an issue or pull request. The words are in [`Shared/WidgetContent.swift`](Shared/WidgetContent.swift). You can change any word yourself in the app.
+Each language is shown in its own script: Ethiopic, Tifinagh, Tibetan, Thaana, Cherokee, Inuktitut syllabics, Ol Chiki and others. macOS includes fonts for all of them.
+
+**Help wanted from native speakers.** Many starting words are best guesses, especially for the rarer languages. They're marked `// check:` in [`Shared/WidgetContent.swift`](Shared/WidgetContent.swift). Corrections are very welcome: open an issue or pull request. You can also change any word yourself in the app's Customize tab.
 
 ## Install
 
@@ -55,7 +73,9 @@ open Vaanilai.xcodeproj
 To build it yourself:
 
 1. Select the **Vaanilai** scheme.
-2. Under *Signing & Capabilities*, set your own team for both targets: **Vaanilai** and **VaanilaiWidgetExtension**.
+2. Under *Signing & Capabilities*, set your own team for both targets: **Vaanilai** and **VaanilaiWidgetExtension**. Also change the **Bundle Identifier** on both. The current ones are registered to the original author's Apple account, so Xcode won't let you sign with them. For example:
+   - Vaanilai: `com.yourname.vaanilai`
+   - VaanilaiWidgetExtension: `com.yourname.vaanilai.VaanilaiWidgetExtension` (it must start with the app's identifier)
 3. Change the app group in `Vaanilai.entitlements`, `VaanilaiWidgetExtension.entitlements` and `SharedStore.appGroup` (in `Shared/WidgetContent.swift`) to `<YOUR_TEAM_ID>.vaanilai`. The app and the widget share settings through this group.
 4. Build and run.
 

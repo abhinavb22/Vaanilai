@@ -180,6 +180,7 @@ final class WeatherDataModel {
         for result in [f.1, p.1, a.1, q.1] { if let r = result { problems.append(r) } }
 
         forecast = f.0
+        Fmt.locationZone = f.0.flatMap { TimeZone(identifier: $0.timezone) }
         alerts = a.0 ?? []
         air = q.0
         if let f = f.0 {
@@ -425,25 +426,29 @@ enum Fmt {
         return "\(Int(kmh.rounded())) km/h \(compass(dir))".trimmingCharacters(in: .whitespaces)
     }
 
+    /// The chosen location's time zone (set when data loads), so times on the Data tab are
+    /// the place's local time even when it's in a different zone from this Mac.
+    static var locationZone: TimeZone?
+
+    private static func formatter(_ format: String, zone: String? = nil) -> DateFormatter {
+        let f = DateFormatter()
+        f.dateFormat = format
+        if let tz = zone.flatMap(TimeZone.init(identifier:)) ?? locationZone { f.timeZone = tz }
+        return f
+    }
+
     static func time(_ date: Date?, zone: String? = nil) -> String {
         guard let date else { return "—" }
-        let f = DateFormatter()
-        f.dateFormat = "h:mm a"
-        if let zone { f.timeZone = TimeZone(identifier: zone) }
-        return f.string(from: date)
+        return formatter("h:mm a", zone: zone).string(from: date)
     }
 
     static func hour(_ date: Date) -> String {
-        let f = DateFormatter()
-        f.dateFormat = "h a"
-        return f.string(from: date)
+        formatter("h a").string(from: date)
     }
 
     static func weekday(_ date: Date, isFirst: Bool) -> String {
         if isFirst { return "Today" }
-        let f = DateFormatter()
-        f.dateFormat = "EEE d MMM"
-        return f.string(from: date)
+        return formatter("EEE d MMM").string(from: date)
     }
 
     static func duration(_ seconds: Double?) -> String {

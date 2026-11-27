@@ -124,7 +124,17 @@ struct CustomizeView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Language").font(.title2.bold())
             Picker("Words on the widget are in", selection: $content.language) {
-                ForEach(Language.allCases) { Text($0.name).tag($0) }
+                // Grouped by region, in the menu's own sections.
+                ForEach(Language.Region.allCases, id: \.self) { region in
+                    let langs = Language.allCases.filter { $0.region == region }
+                    if region == .main {
+                        ForEach(langs) { Text($0.name).tag($0) }
+                    } else {
+                        Section(region.rawValue) {
+                            ForEach(langs) { Text($0.name).tag($0) }
+                        }
+                    }
+                }
             }
             .frame(maxWidth: 380)
             .onChange(of: content.language) { content.save() }

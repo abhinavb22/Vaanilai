@@ -8,7 +8,7 @@ struct DataView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 28) {
+                VStack(alignment: .leading, spacing: 18) {
                     if !Location.isSet && !model.loading {
                         ContentUnavailableView("Choose a location",
                                                systemImage: "location.magnifyingglass",
@@ -19,22 +19,26 @@ struct DataView: View {
                         Label(place, systemImage: "mappin.and.ellipse").font(.headline).foregroundStyle(.secondary)
                     }
                     if !model.alerts.isEmpty { alertsSection }
-                    nowSection
-                    airSection
-                    hoursSection
-                    daysSection
-                    if !model.problems.isEmpty { problemsSection }
+                    if Location.isSet {
+                        nowSection.card()
+                        airSection.card()
+                        hoursSection.card()
+                        daysSection.card()
+                    }
+                    if !model.problems.isEmpty { problemsSection.card() }
                 }
                 .padding(24)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            // A backdrop that the cards stand out from (darker than the cards in both modes).
+            .background(CardColors.backdrop)
             Divider()
             HStack {
                 if model.loading {
                     ProgressView().controlSize(.small)
                     Text("Loading…").foregroundStyle(.secondary)
                 } else if let updated = model.updated {
-                    Text("Updated \(Fmt.time(updated))").foregroundStyle(.secondary)
+                    Text("Updated \(Fmt.time(updated, zone: TimeZone.current.identifier))").foregroundStyle(.secondary)
                 }
                 Spacer()
                 Text("Sources: US National Weather Service, Open-Meteo")
@@ -84,6 +88,7 @@ struct DataView: View {
                 SunArcView(sunrise: rise, sunset: set,
                            zone: zone.flatMap(TimeZone.init(identifier:)) ?? .current)
                     .frame(maxWidth: 640, minHeight: 220, maxHeight: 220)
+                    .frame(maxWidth: .infinity)   // centred in its card
                     .padding(.vertical, 4)
             } else {
                 Text(model.loading ? "Loading…" : "Not available").foregroundStyle(.secondary)
@@ -1053,4 +1058,35 @@ private extension String {
 extension Notification.Name {
     /// Posted by the Customize tab when a new location is chosen.
     static let vaanilaiLocationChanged = Notification.Name("vaanilaiLocationChanged")
+}
+
+/// Each Data section sits in its own rounded box.
+private struct Card: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(CardColors.card))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(CardColors.edge, lineWidth: 0.5))
+            .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+    }
+}
+
+private extension View {
+    func card() -> some View { modifier(Card()) }
+}
+
+/// Card colours. In both modes the cards are a bit darker than the lighter backdrop around them.
+enum CardColors {
+    private static func dynamic(light: CGFloat, dark: CGFloat) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            return NSColor(white: isDark ? dark : light, alpha: 1)
+        })
+    }
+    static let backdrop = dynamic(light: 1.0, dark: 0.20)
+    static let card = dynamic(light: 0.94, dark: 0.11)
+    static let edge = dynamic(light: 0.84, dark: 0.30)
 }
